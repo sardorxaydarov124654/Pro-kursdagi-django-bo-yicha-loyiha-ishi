@@ -1,0 +1,68 @@
+{% block title %}{{ recipe.title }}{% endblock %}
+
+{% block content %}
+
+    <article>
+
+        <h1>{{ recipe.title }}</h1>
+
+        {% if recipe.image %}
+            <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}" width="150">
+        {% endif %}
+
+        <section>
+            <h2>Muallif</h2>
+            {% if recipe.author.avatar %}
+            <img src="{{ recipe.author.avatar.url }}" alt="{{ recipe.author.get_full_name }}" width="60">
+            {% endif %}
+            <p>Ism: {{ recipe.author.get_full_name }}</p>
+            <p>Email: {{ recipe.author.email }}</p>
+            <p>Telefon: {{ recipe.author.phone_number }}</p>
+        </section>
+
+        <section>
+            <h2>Tavsif</h2>
+            <p>{{ recipe.description }}</p>
+        </section>
+
+        <p>Pishirish vaqti: <strong>{{ recipe.cook_time }} daqiqa</strong></p>
+
+        <section>
+            <h2>Kategoriyalar</h2>
+            <ul>
+            {% for cat in recipe.categories.all %}
+                <li>{{ cat.name }}</li>
+            {% empty %}
+                <li>Kategoriya yo'q.</li>
+            {% endfor %}
+            </ul>
+        </section>
+
+        <section>
+            <h2>Ingredientlar</h2>
+            <ul>
+            {% for ing in recipe.ingredients.all %}
+                <li>{{ ing.name }}</li>
+            {% empty %}
+                <li>Ingredient yo'q.</li>
+            {% endfor %}
+            </ul>
+        </section>
+
+    </article>
+
+    {# ── Faqat muallif ko'radi ────────────────────────── #}
+    {% if request.user == recipe.author %}
+        <div style="display: flex; gap: 1rem; margin: 1.5rem 0;">
+            <a href="{% url 'recipe_edit' recipe.slug %}">
+                ✏️ Tahrirlash
+            </a>
+            <a href="{% url 'recipe_delete' recipe.slug %}">
+                🗑️ O'chirish
+            </a>
+        </div>
+    {% endif %}
+
+    <a href="{% url 'recipes_list' %}">← Barcha retseptlarga qaytish</a>
+
+{% endblock %}

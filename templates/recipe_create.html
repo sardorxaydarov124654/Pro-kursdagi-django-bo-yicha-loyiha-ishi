@@ -1,0 +1,93 @@
+
+{% block content %}
+    <h2 class="sr-only">Yangi recept yaratish formasi</h2>
+
+    <div style="max-width: 680px; margin: 2rem auto; padding: 0 1rem;">
+        <h1 style="font-size: 22px; font-weight: 500; margin-bottom: 2rem;">Yangi recept qo'shish</h1>
+
+        <form method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            {% csrf_token %}
+
+            <!-- Title -->
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label for="{{ form.title.id_for_label }}" style="font-size: 14px; font-weight: 500; color: var(--color-text-secondary);">Sarlavha</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <span style="font-size: 13px; color: var(--color-text-danger);">{{ form.title.errors }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Description -->
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label for="{{ form.description.id_for_label }}" style="font-size: 14px; font-weight: 500; color: var(--color-text-secondary);">Tavsif</label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <span style="font-size: 13px; color: var(--color-text-danger);">{{ form.description.errors }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Cook time + Image — ikki ustun -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label for="{{ form.cook_time.id_for_label }}" style="font-size: 14px; font-weight: 500; color: var(--color-text-secondary);">Tayyorlanish vaqti (daqiqa)</label>
+                    {{ form.cook_time }}
+                    {% if form.cook_time.errors %}
+                        <span style="font-size: 13px; color: var(--color-text-danger);">{{ form.cook_time.errors }}</span>
+                    {% endif %}
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label for="{{ form.image.id_for_label }}" style="font-size: 14px; font-weight: 500; color: var(--color-text-secondary);">Rasm</label>
+                    {{ form.image }}
+                    {% if form.image.errors %}
+                        <span style="font-size: 13px; color: var(--color-text-danger);">{{ form.image.errors }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Categories + Ingredients — ikki ustun -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+
+                <!-- Categories -->
+                <div style="display: flex; flex-direction: column; gap: 8px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem;">
+                    <p style="font-size: 14px; font-weight: 500; color: var(--color-text-secondary); margin: 0 0 4px;">Kategoriyalar</p>
+                    {% for checkbox in form.categories %}
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            {{ checkbox.tag }}
+                            <label for="{{ checkbox.id_for_label }}" style="font-size: 14px; cursor: pointer;">{{ checkbox.choice_label }}</label>
+                        </div>
+                    {% endfor %}
+                    {% if form.categories.errors %}
+                        <span style="font-size: 13px; color: var(--color-text-danger);">{{ form.categories.errors }}</span>
+                    {% endif %}
+                </div>
+
+                <!-- Ingredients -->
+                <div style="display: flex; flex-direction: column; gap: 8px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem;">
+                    <p style="font-size: 14px; font-weight: 500; color: var(--color-text-secondary); margin: 0 0 4px;">Ingredientlar</p>
+                    {% for checkbox in form.ingredients %}
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            {{ checkbox.tag }}
+                            <label for="{{ checkbox.id_for_label }}" style="font-size: 14px; cursor: pointer;">{{ checkbox.choice_label }}</label>
+                        </div>
+                    {% endfor %}
+                    {% if form.ingredients.errors %}
+                        <span style="font-size: 13px; color: var(--color-text-danger);">{{ form.ingredients.errors }}</span>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <!-- Non-field errors -->
+            {% if form.non_field_errors %}
+                <div style="font-size: 13px; color: var(--color-text-danger);">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <!-- Submit -->
+            <div>
+                <button type="submit" style="padding: 10px 28px; font-size: 15px; font-weight: 500; cursor: pointer;">Saqlash</button>
+            </div>
+
+        </form>
+    </div>
+{% endblock %}

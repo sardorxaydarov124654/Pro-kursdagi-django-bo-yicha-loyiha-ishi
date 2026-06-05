@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% if user.is_authenticated %}
+        <h2>
+            Welcome to the site where there are recipes for various foods {{ user.email }}
+        </h2>
+
+        <hr>
+
+        <a href="{% url 'recipes_list' %}">
+            Recipes list
+        </a>
+
+        <br>
+
+        <form action="{% url 'logout' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    {% else %}
+
+        <h2>Register to create an account and log in to your account</h2>
+
+        <hr>
+        
+        <a href="{% url 'register' %}">
+            Register
+        </a>
+        
+        <br>
+
+        <a href="{% url 'login' %}">
+            Login
+        </a>
+    {% endif %}
+</body>
+</html>
